@@ -355,3 +355,5 @@ form { display: flex; flex-direction: column; gap: 1.2rem; }
   .avatar { width: 160px; margin: 0 auto; position: static; }
   .form-row { grid-template-columns: 1fr; }
 }
+
+@view-transition { navigation: auto; }
