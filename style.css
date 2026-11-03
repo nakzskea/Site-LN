@@ -80,7 +80,7 @@ nav {
 
 /* ══ FOOTER ══ */
 footer {
-  background: var(--dark); color: #666;
+  background: var(--dark); color: #bbb;
   text-align: center; padding: 1.4rem 1rem;
   font-size: .85rem; border-top: 2px solid #2e2e45;
 }
@@ -293,7 +293,7 @@ form { display: flex; flex-direction: column; gap: 1.2rem; }
   border: 3px solid var(--green);
   border-radius: var(--r);
   overflow: hidden;
-  box-shadow: var(--green);
+  box-shadow: 4px 4px 0 var(--green);
   transition: transform .2s, box-shadow .2s;
   background: #fff;
   aspect-ratio: 4/3;
@@ -357,3 +357,7 @@ form { display: flex; flex-direction: column; gap: 1.2rem; }
 }
 
 @view-transition { navigation: auto; }
+nav { view-transition-name: nav; }
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none; }
+}
