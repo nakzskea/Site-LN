@@ -12,11 +12,15 @@
     /* la lib impose width:100% à #book-stage : on borne donc son parent */
     #book-frame { width:min(94vw, calc((100svh - 150px) * 1.41)); }
     @media (max-width:700px) {
-      #book-frame { width:min(94vw, calc((100svh - 150px) * .704)); }
+      #book-frame { width:min(94vw, calc((100svh - 230px) * .704)); }
+      #book-modal { padding:.5rem; gap:.6rem; }
+      .book-bar { gap:.5rem; }
+      .book-bar .btn { padding:.5rem 1rem; font-size:.9rem; }
+      #book-close { display:none; }
     }
     .book-bar { display:flex; align-items:center; justify-content:center; gap:1rem; flex-wrap:wrap; }
     .book-bar span { color:#fff; font-weight:800; min-width:5.5rem; text-align:center; }
-    #book-close { position:absolute; top:1.2rem; right:1.5rem; width:44px; height:44px; border-radius:50%;
+    #book-close { position:absolute; z-index:5; top:1.2rem; right:1.5rem; width:44px; height:44px; border-radius:50%;
       background:var(--cream); border:3px solid var(--dark); box-shadow:var(--shadow);
       font-size:1.2rem; font-weight:800; cursor:pointer; color:var(--dark); }
   `;
@@ -30,6 +34,7 @@
         <span id="book-count" aria-live="polite"></span>
         <button class="btn btn-white" id="book-next" aria-label="Page suivante">→</button>
         <a class="btn btn-green" href="${PDF}" download>Télécharger (PDF)</a>
+        <button class="btn btn-white" id="book-close2">Fermer</button>
       </div>
     </div>`;
 
@@ -39,7 +44,7 @@
     document.head.insertAdjacentHTML('beforeend', `<style>${CSS}</style>`);
     document.body.insertAdjacentHTML('beforeend', HTML);
     modal = $('book-modal');
-    $('book-close').onclick = close;
+    $('book-close').onclick = $('book-close2').onclick = close;
     modal.addEventListener('click', (e) => { if (e.target === modal) close(); });
     $('book-prev').onclick = () => pf && pf.flipPrev();
     $('book-next').onclick = () => pf && pf.flipNext();
@@ -63,7 +68,14 @@
       maxShadowOpacity: 0.35,
       flippingTime: matchMedia('(prefers-reduced-motion: reduce)').matches ? 1 : 700,
     });
-    pf.loadFromImages(Array.from({ length: TOTAL }, (_, i) => `book/page-${String(i + 1).padStart(2, '0')}.webp`));
+    // mode HTML : le navigateur redimensionne les <img> à la densité de l'écran (le canvas de la lib est flou sur retina)
+    const pages = Array.from({ length: TOTAL }, (_, i) => {
+      const d = document.createElement('div');
+      d.innerHTML = `<img src="book/page-${String(i + 1).padStart(2, '0')}.webp" alt="Page ${i + 1}" draggable="false" style="width:100%;height:100%;display:block">`;
+      return d;
+    });
+    pages.forEach((d) => $('book-stage').appendChild(d));
+    pf.loadFromHTML(pages);
     const show = () => { $('book-count').textContent = `Page ${pf.getCurrentPageIndex() + 1} / ${TOTAL}`; };
     pf.on('init', show);
     pf.on('flip', show);
