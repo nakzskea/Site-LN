@@ -15,7 +15,6 @@ if (!empty($_POST['website'])) {
     exit;
 }
 
-/* Turnstile désactivé en attendant l'upload du secret
 // Vérifie le captcha Turnstile (secret hors du repo, à la racine du FTP)
 $secret = trim(@file_get_contents(__DIR__ . '/../turnstile_secret.txt'));
 $ch = curl_init('https://challenges.cloudflare.com/turnstile/v0/siteverify');
@@ -30,7 +29,6 @@ if (empty($verif['success'])) {
     echo json_encode(['success' => false]);
     exit;
 }
-*/
 
 // Récupération et nettoyage des champs
 function nettoyer($str) {
@@ -56,7 +54,7 @@ if (empty($prenom) || empty($nom) || empty($message) || !filter_var($email, FILT
 }
 
 // Construction du mail
-$objet = "Nouveau contact pour un projet — $prenom $nom";
+$objet = str_replace(["\r", "\n"], ' ', "Nouveau contact pour un projet — $prenom $nom");
 
 $corps  = "Nouveau message reçu via le formulaire de contact.\n\n";
 $corps .= "────────────────────────\n";
