@@ -7,6 +7,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>DMUM - Contact</title>
   <link rel="stylesheet" href="style.css">
+  <!-- <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script> -->
   <link rel="icon" href="images/Logo_noBG.png" type="image/png">
   <meta property="og:image" content="https://dmum-falc.fr/images/Logo_BG.png">
   <meta property="og:title" content="Dessine-moi un mouton - Hélène Languerand">
@@ -86,7 +87,7 @@
 
     <div class="reveal">
       <form id="contactForm">
-
+        <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute; left:-9999px;">
         <div class="form-row">
           <div class="fgroup">
             <label for="prenom">Prénom</label>
@@ -123,7 +124,7 @@
           <label for="message">Décrivez votre projet</label>
           <textarea id="message" name="message" placeholder="Contexte, thématique, délai, questions…" required></textarea>
         </div>
-
+        <!-- <div class="cf-turnstile" data-sitekey="0x4AAAAAAG8TKliaB7Zi9hoB"></div> -->
         <button type="submit" class="btn btn-green">Envoyer</button>
 
         <div class="success-msg" id="successMsg">
@@ -167,6 +168,8 @@
     } catch {
       document.getElementById('errorMsg').style.display = 'block';
       document.getElementById('successMsg').style.display = 'none';
+    } finally {
+      //turnstile.reset();
     }
   });
 </script>
